@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Tools · Semper Business Development</title>
+<meta name="description" content="Field tools for site surveys and fall protection assessments of work stands and platforms.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" href="je-site-survey/icon-192.png">
+<style>
+:root{
+  --steel:#1f2a37; --steel-2:#2b3747; --on-steel:#f8fafc; --on-steel-muted:#b6c2d1;
+  --yellow:#fbbf24; --yellow-deep:#d99a06; --ink:#111827; --muted:#5b6675;
+  --paper:#eef1f5; --card:#ffffff; --line:#d7dde5;
+  --f-head:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 var(--f-body);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+header{background:var(--steel);color:var(--on-steel);border-bottom:4px solid var(--yellow)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.mark{font:700 15px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--on-steel)}
+.mark span{color:var(--yellow)}
+.top a.home{font-size:14px;color:var(--on-steel-muted);text-decoration:none}
+.top a.home:hover{color:var(--on-steel)}
+.hero{padding-top:34px;padding-bottom:40px}
+.hero h1{font:700 clamp(34px,6vw,54px)/1.05 var(--f-head);margin:0 0 10px;letter-spacing:.01em}
+.hero p{margin:0;max-width:640px;color:var(--on-steel-muted);font-size:17px}
+main{flex:1;padding:34px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.tool .bar{height:6px;background:var(--yellow)}
+.tool .body{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tool .head{display:flex;align-items:center;gap:14px}
+.tool img{width:54px;height:54px;border-radius:12px;flex:none;background:var(--steel)}
+.tool h2{font:700 28px/1.1 var(--f-head);margin:0}
+.tool .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tool p{margin:0;color:#374151}
+.tool ul{margin:0;padding-left:18px;color:#374151}
+.tool ul li{margin:2px 0}
+.tool .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent}
+.btn.primary{background:var(--yellow);color:var(--ink);flex:1}
+.btn.primary:hover{background:var(--yellow-deep)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn.ghost:hover{border-color:#9aa6b4}
+.btn:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.tips{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tips h3{font:700 22px/1.2 var(--f-head);margin:0 0 8px}
+.tips ol{margin:0;padding-left:20px;color:#374151}
+.tips li{margin:4px 0}
+.copied{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--steel);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.copied.show{opacity:1}
+footer{background:var(--steel);color:var(--on-steel-muted);font-size:13px;padding:18px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:520px){ .hero{padding-top:22px;padding-bottom:28px} .tool h2{font-size:25px} .tool .actions{flex-direction:column} .btn{width:100%} .top a.home{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="mark">Semper <span>Business</span> Development</div>
+    <a class="home" href="https://semperbusdev.com">semperbusdev.com ↗</a>
+  </div>
+  <div class="wrap hero">
+    <h1>Field Tools</h1>
+    <p>Run a site survey or a fall protection assessment on your phone, tablet or computer. Fill it in on site, add photos and sketches, and download a finished PDF report.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="tools"></div>
+
+    <section class="tips">
+      <h3>Using these in the field</h3>
+      <ol>
+        <li>Open the tool and save it to your home screen. On iPhone or iPad, tap <b>Share → Add to Home Screen</b>. On Android, tap <b>⋮ → Add to Home screen</b>. It then opens like an app.</li>
+        <li>Your work saves on the device you're using, so finish a report on the same phone or computer you started it on, or use the tool's backup export to move it.</li>
+        <li>When you're done, download the PDF from the tool's <b>Report</b> tab and send it from your email.</li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Semper Business Development · Field Tools</span>
+    <span>tools.semperbusdev.com</span>
+  </div>
+</footer>
+
+<div class="copied" id="copied">Link copied</div>
+
+<script>
+/* ===== Tool list =====
+   To add a tool: copy one entry and change the fields.
+   brand: which brand the tool shows (must exist in that tool's BRANDS list). */
+const TOOLS = [
+  {
+    name: "Site Survey",
+    tag: "Field Site Survey · ENG-SS-001",
+    path: "je-site-survey/",
+    brand: "je",
+    icon: "je-site-survey/icon-192.png",
+    blurb: "A ten-section site survey for scoping access platforms and work stands before design.",
+    points: ["Site, access and utility details", "Area sketch, photos and signatures", "PDF report in the ENG-SS-001 layout"]
+  },
+  {
+    name: "Fall Protection Assessment",
+    tag: "29 CFR 1910 Subpart D",
+    path: "je-stand-assessment/",
+    brand: "je",
+    icon: "je-stand-assessment/icon-192.png",
+    blurb: "A stand-by-stand checklist that finds fall protection gaps in existing work platforms.",
+    points: ["Checks against OSHA walking-working surface rules", "Findings, photos and recommended fixes", "PDF gap assessment report"]
+  }
+];
+
+const grid = document.getElementById("tools");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+for (const t of TOOLS) {
+  const url = t.path + (t.brand ? "?brand=" + encodeURIComponent(t.brand) : "");
+  const el = document.createElement("article");
+  el.className = "tool";
+  el.innerHTML = `<div class="bar"></div><div class="body">
+    <div class="head"><img src="${esc(t.icon)}" alt=""><div><h2>${esc(t.name)}</h2><div class="tag">${esc(t.tag)}</div></div></div>
+    <p>${esc(t.blurb)}</p>
+    <ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    <div class="actions">
+      <a class="btn primary" href="${esc(url)}">Open ${esc(t.name)} →</a>
+      <button class="btn ghost" type="button" data-url="${esc(url)}">Copy link</button>
+    </div></div>`;
+  grid.appendChild(el);
+}
+grid.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-url]"); if (!b) return;
+  const full = new URL(b.dataset.url, location.href).href;
+  try { await navigator.clipboard.writeText(full); } catch (err) { prompt("Copy this link:", full); return; }
+  const c = document.getElementById("copied"); c.classList.add("show"); setTimeout(() => c.classList.remove("show"), 1600);
+});
+</script>
+</body>
+</html>

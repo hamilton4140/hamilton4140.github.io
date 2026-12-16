@@ -36,6 +36,7 @@ main{flex:1;padding:34px 0 50px}
 .tool .body{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .tool .head{display:flex;align-items:center;gap:14px}
 .tool img{width:54px;height:54px;border-radius:12px;flex:none;background:var(--steel)}
+.tool .glyph{width:54px;height:54px;border-radius:12px;flex:none;background:var(--steel);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
 .tool h2{font:700 28px/1.1 var(--f-head);margin:0}
 .tool .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tool p{margin:0;color:#374151}
@@ -117,6 +118,15 @@ const TOOLS = [
     icon: "je-stand-assessment/icon-192.png",
     blurb: "A stand-by-stand checklist that finds fall protection gaps in existing work platforms.",
     points: ["Checks against OSHA walking-working surface rules", "Findings, photos and recommended fixes", "PDF gap assessment report"]
+  },
+  {
+    name: "Buying Signals",
+    tag: "Weekly prospect sweep · Sign-in required",
+    path: "buying-signals/",
+    brand: "",
+    icon: "",
+    blurb: "Companies showing signs they'll need stands and platforms: new aircraft, new hangars, new facilities and contract awards.",
+    points: ["Fresh sweep every Monday morning", "Scored by how close each one is to a buy", "Track status and notes on each signal"]
   }
 ];
 
@@ -127,7 +137,7 @@ for (const t of TOOLS) {
   const el = document.createElement("article");
   el.className = "tool";
   el.innerHTML = `<div class="bar"></div><div class="body">
-    <div class="head"><img src="${esc(t.icon)}" alt=""><div><h2>${esc(t.name)}</h2><div class="tag">${esc(t.tag)}</div></div></div>
+    <div class="head">${t.icon ? `<img src="${esc(t.icon)}" alt="">` : `<div class="glyph" aria-hidden="true">◎</div>`}<div><h2>${esc(t.name)}</h2><div class="tag">${esc(t.tag)}</div></div></div>
     <p>${esc(t.blurb)}</p>
     <ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
     <div class="actions">

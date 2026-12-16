@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buying Signals · Semper Business Development</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a37">
+<style>
+:root{
+  --steel:#1f2a37; --steel-2:#2b3747; --on-steel:#f8fafc; --on-steel-muted:#b6c2d1;
+  --yellow:#fbbf24; --yellow-deep:#d99a06; --ink:#111827; --muted:#5b6675;
+  --paper:#eef1f5; --card:#ffffff; --line:#d7dde5;
+  --hot:#b42318; --warm:#b54708; --cool:#475467;
+  --f-head:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 var(--f-body);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+a{color:#1d4ed8}
+header{background:var(--steel);color:var(--on-steel);border-bottom:4px solid var(--yellow)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.mark{font:700 15px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.mark span{color:var(--yellow)}
+.top a{font-size:14px;color:var(--on-steel-muted);text-decoration:none}
+.top a:hover{color:var(--on-steel)}
+.hero{padding-top:22px;padding-bottom:26px}
+.hero h1{font:700 clamp(32px,5vw,48px)/1.05 var(--f-head);margin:0 0 6px}
+.hero p{margin:0;color:var(--on-steel-muted);max-width:680px}
+main{flex:1;padding:24px 0 50px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.login{max-width:420px;margin:20px auto}
+.login h2{font:700 26px/1.1 var(--f-head);margin:0 0 6px}
+.login p{margin:0 0 16px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c3cbd6;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;background:var(--yellow);color:var(--ink)}
+.btn:hover{background:var(--yellow-deep)}
+.btn.ghost{background:#fff;border-color:var(--line)}
+.btn.ghost:hover{border-color:#9aa6b4}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:1px}
+.err{color:var(--hot);font-size:14px;margin-top:10px;min-height:1em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.bar .f{flex:1;min-width:150px}
+.bar label{margin-top:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:700 26px/1 var(--f-head)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.list{display:grid;gap:14px}
+.sig{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cool);border-radius:12px;padding:16px 18px}
+.sig.s5,.sig.s4{border-left-color:var(--hot)}
+.sig.s3{border-left-color:var(--warm)}
+.sig.dismissed{opacity:.55}
+.sig .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.sig h3{font:700 23px/1.15 var(--f-head);margin:0}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f6;color:#344054;white-space:nowrap}
+.pill.score{background:var(--steel);color:var(--yellow)}
+.pill.new{background:#fef3c7;color:#92400e}
+.sig .headline{margin:8px 0 10px;font-size:16px}
+.sig dl{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
+.sig dt{color:var(--muted);font-weight:600}
+.sig dd{margin:0}
+.sig .next{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+.sig .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.sig .ctl{display:grid;grid-template-columns:180px 1fr auto;gap:8px;margin-top:12px;align-items:start}
+.sig .ctl textarea{min-height:44px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.who{font-size:13px;color:var(--on-steel-muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--steel);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+footer{background:var(--steel);color:var(--on-steel-muted);font-size:13px;padding:16px 0}
+@media (max-width:640px){
+  .who{display:none}
+  .top a{white-space:nowrap}
+  .mark{font-size:13px}
+  .sig dl{grid-template-columns:1fr}
+  .sig dt{margin-top:6px}
+  .sig .ctl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="mark">Semper <span>Business</span> Development</div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <span class="who" id="who"></span>
+      <a href="../">← Field Tools</a>
+      <a href="#" id="signout" hidden>Sign out</a>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <h1>Buying Signals</h1>
+    <p>Companies showing signs they'll need JE stands and platforms: new aircraft, new hangars, new facilities, contract awards. A new sweep runs every Monday morning before the sales meeting.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="panel login" id="loginView" hidden>
+      <h2>Sign in</h2>
+      <p>Use the same email and password as semperbusdev.com.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <div style="margin-top:16px"><button class="btn" type="submit" style="width:100%">Sign in</button></div>
+        <div class="err" id="loginErr" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <div class="f"><label for="fLob">Line of business</label>
+          <select id="fLob"><option value="">All</option><option>Defense / Government</option><option>Commercial Aviation</option><option>Industrial / Commercial</option></select></div>
+        <div class="f"><label for="fStatus">Status</label>
+          <select id="fStatus"><option value="open">Open</option><option value="">All</option><option>New</option><option>Working</option><option>Pursuing</option><option>Dismissed</option></select></div>
+        <div class="f"><label for="fScore">Minimum score</label>
+          <select id="fScore"><option value="1">1+</option><option value="2">2+</option><option value="3" selected>3+</option><option value="4">4+</option><option value="5">5 only</option></select></div>
+        <div class="f"><label for="fSweep">Sweep</label>
+          <select id="fSweep"><option value="">All sweeps</option></select></div>
+        <div class="f" style="flex:2"><label for="fText">Search</label>
+          <input id="fText" type="search" placeholder="Company, base, aircraft…"></div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">Score: 5 = buying now · 4 = buying within about 12 months · 3 = active, needs positioning · 2 = watch list · 1 = weak. Confidence tags show how solid the underlying fact is.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://srncmjwhhacvqwzkostz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_p8aM8pMkxNWJhCi1usVcEg_W_S7oxHP";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows = [];
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+function fmtDate(d){ if(!d) return ""; const [y,m,dd]=d.split("-"); return new Date(+y,+m-1,+dd).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+function safeUrl(u){ try{ const x=new URL(u); return (x.protocol==="https:"||x.protocol==="http:")?x.href:null; }catch(e){ return null; } }
+
+async function show(){
+  const { data:{ session } } = await sb.auth.getSession();
+  $("loginView").hidden = !!session;
+  $("appView").hidden = !session;
+  $("signout").hidden = !session;
+  $("who").textContent = session ? session.user.email : "";
+  if (session) load();
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginErr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email:$("email").value.trim(), password:$("pw").value });
+  if (error) { $("loginErr").textContent = error.message || "Sign-in failed."; return; }
+  $("pw").value = ""; show();
+});
+$("signout").addEventListener("click", async e => { e.preventDefault(); await sb.auth.signOut(); rows=[]; show(); });
+
+async function load(){
+  $("list").innerHTML = '<div class="empty">Loading…</div>';
+  const { data, error } = await sb.from("buying_signals").select("*")
+    .order("sweep_date",{ascending:false}).order("score",{ascending:false}).order("company");
+  if (error) { $("list").innerHTML = '<div class="empty">Couldn\'t load signals: '+esc(error.message)+'</div>'; return; }
+  rows = data || [];
+  const sweeps = [...new Set(rows.map(r=>r.sweep_date))];
+  const cur = $("fSweep").value;
+  $("fSweep").innerHTML = '<option value="">All sweeps</option>' + sweeps.map(s=>`<option value="${esc(s)}">${esc(fmtDate(s))}</option>`).join("");
+  if (sweeps.includes(cur)) $("fSweep").value = cur;
+  render();
+}
+
+function render(){
+  const lob=$("fLob").value, st=$("fStatus").value, min=+$("fScore").value, sw=$("fSweep").value, q=$("fText").value.trim().toLowerCase();
+  const latest = rows.length ? rows[0].sweep_date : null;
+  const view = rows.filter(r =>
+    (!lob || r.line_of_business===lob) &&
+    (st==="" ? true : st==="open" ? r.status!=="Dismissed" : r.status===st) &&
+    r.score>=min && (!sw || r.sweep_date===sw) &&
+    (!q || [r.company,r.headline,r.location,r.likely_need,r.signal_type,r.notes].join(" ").toLowerCase().includes(q)));
+
+  const open = rows.filter(r=>r.status!=="Dismissed");
+  $("stats").innerHTML = [
+    ["Open signals", open.length],
+    ["Score 4–5", open.filter(r=>r.score>=4).length],
+    ["New this sweep", latest ? rows.filter(r=>r.sweep_date===latest).length : 0],
+    ["Pursuing", rows.filter(r=>r.status==="Pursuing").length],
+  ].map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  if (!view.length) { $("list").innerHTML = '<div class="empty">No signals match these filters.</div>'; return; }
+  $("list").innerHTML = view.map(r => {
+    const url = safeUrl(r.source_url);
+    return `<article class="sig s${r.score} ${r.status==="Dismissed"?"dismissed":""}" data-id="${esc(r.id)}">
+      <div class="hd"><h3>${esc(r.company)}</h3>
+        <span class="pill score">Score ${r.score}</span>
+        ${r.sweep_date===latest?'<span class="pill new">New</span>':''}
+        <span class="pill">${esc(r.line_of_business)}</span>
+        <span class="pill">${esc(r.signal_type)}</span>
+        ${r.confidence?`<span class="pill">[${esc(r.confidence)}]</span>`:""}
+      </div>
+      <p class="headline">${esc(r.headline)}</p>
+      <dl>
+        ${r.why_it_matters?`<dt>Why it matters</dt><dd>${esc(r.why_it_matters)}</dd>`:""}
+        ${r.likely_need?`<dt>Likely need</dt><dd>${esc(r.likely_need)}</dd>`:""}
+        ${r.likely_buyer?`<dt>Likely buyer</dt><dd>${esc(r.likely_buyer)}</dd>`:""}
+        ${r.location?`<dt>Location</dt><dd>${esc(r.location)}</dd>`:""}
+      </dl>
+      ${r.next_step?`<div class="next"><b>Next step:</b> ${esc(r.next_step)}</div>`:""}
+      <div class="foot">
+        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(r.source_name||new URL(url).hostname)} ↗</a>`:""}
+        ${r.signal_date?`<span>Signal date ${esc(fmtDate(r.signal_date))}</span>`:""}
+        <span>Found ${esc(fmtDate(r.sweep_date))}</span>
+      </div>
+      <div class="ctl">
+        <select aria-label="Status" data-f="status">${["New","Working","Pursuing","Dismissed"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select>
+        <textarea aria-label="Notes" data-f="notes" placeholder="Notes (who you called, what you learned)">${esc(r.notes)}</textarea>
+        <button class="btn ghost" type="button" data-save>Save</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("[data-save]"); if (!b) return;
+  const card = b.closest(".sig"), id = card.dataset.id;
+  const status = card.querySelector('[data-f="status"]').value;
+  const notes = card.querySelector('[data-f="notes"]').value;
+  b.disabled = true;
+  const { error } = await sb.from("buying_signals").update({ status, notes }).eq("id", id);
+  b.disabled = false;
+  if (error) { toast("Save failed: " + error.message); return; }
+  const r = rows.find(x=>x.id===id); if (r) { r.status=status; r.notes=notes; }
+  toast("Saved"); render();
+});
+["fLob","fStatus","fScore","fSweep"].forEach(id=>$(id).addEventListener("change",render));
+$("fText").addEventListener("input",render);
+sb.auth.onAuthStateChange((ev)=>{ if(ev==="SIGNED_OUT") show(); });
+show();
+</script>
+</body>
+</html>
